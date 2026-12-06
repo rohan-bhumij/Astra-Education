@@ -7,6 +7,7 @@ export const site = {
   contact: {
     email: 'info@astraeducation.in',
     phone: '+91 9101916628',
+    phones: ['+91 9101916628', '+91 6000061991'],
     website: 'www.astraeducation.in',
     address: 'Dibrugarh, Assam, India',
   },

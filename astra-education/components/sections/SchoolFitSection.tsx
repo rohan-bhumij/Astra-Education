@@ -65,17 +65,41 @@ export default function SchoolFitSection() {
               <h3 className="title-2 text-white">{schoolFit.beforeFirstSessionHeading}</h3>
             </div>
 
-            <div className="overflow-x-auto">
+            {/* Mobile stacked rows (< md) */}
+            <div className="md:hidden divide-y divide-elevated">
+              {schoolFit.planningTable.map((row) => (
+                <div key={row.decision} className="p-5 space-y-3">
+                  <p className="title-3 text-navy font-semibold">{row.decision}</p>
+                  <div className="grid grid-cols-1 gap-2.5 text-left">
+                    <div className="bg-surface rounded-lg px-3.5 py-2.5 border border-elevated">
+                      <p className="caption-5 text-muted uppercase tracking-wider mb-0.5">
+                        Your school identifies
+                      </p>
+                      <p className="body-6 text-navy">{row.schoolIdentifies}</p>
+                    </div>
+                    <div className="bg-surface rounded-lg px-3.5 py-2.5 border border-elevated">
+                      <p className="caption-5 text-accent uppercase tracking-wider mb-0.5">
+                        Astra helps plan
+                      </p>
+                      <p className="body-5 text-navy">{row.astraPlans}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop table (md+) */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-elevated bg-surface">
-                    <th className="px-6 sm:px-8 py-4 caption-3 text-accent uppercase tracking-wider">
+                    <th className="px-8 py-4 caption-3 text-accent uppercase tracking-wider">
                       Decision
                     </th>
-                    <th className="px-6 sm:px-8 py-4 caption-3 text-navy uppercase tracking-wider">
+                    <th className="px-8 py-4 caption-3 text-navy uppercase tracking-wider">
                       Your school identifies
                     </th>
-                    <th className="px-6 sm:px-8 py-4 caption-3 text-amber uppercase tracking-wider">
+                    <th className="px-8 py-4 caption-3 text-amber uppercase tracking-wider">
                       Astra helps plan
                     </th>
                   </tr>
@@ -83,13 +107,13 @@ export default function SchoolFitSection() {
                 <tbody className="divide-y divide-elevated">
                   {schoolFit.planningTable.map((row) => (
                     <tr key={row.decision} className="hover:bg-surface/60 transition-colors duration-300 ease-base">
-                      <td className="px-6 sm:px-8 py-5 title-4 text-navy whitespace-nowrap">
+                      <td className="px-8 py-5 title-4 text-navy whitespace-nowrap">
                         {row.decision}
                       </td>
-                      <td className="px-6 sm:px-8 py-5 body-6 text-muted">
+                      <td className="px-8 py-5 body-6 text-muted">
                         {row.schoolIdentifies}
                       </td>
-                      <td className="px-6 sm:px-8 py-5 body-5 text-navy">
+                      <td className="px-8 py-5 body-5 text-navy">
                         {row.astraPlans}
                       </td>
                     </tr>

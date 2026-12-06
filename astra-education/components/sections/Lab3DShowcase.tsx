@@ -35,8 +35,8 @@ const TRACKS: TrackSpec[] = [
     key: 'coding',
     label: 'Coding',
     tagline: 'Stories, games and apps built from computational logic.',
-    juniorBand: 'Classes 1 to 5: Scratch Jr stories, Scratch games, loops, conditionals, and block to text logic.',
-    seniorBand: 'Classes 6 to 9: Python variables, functions, libraries, and hardware automation scripts.',
+    juniorBand: 'Scratch Jr stories, Scratch games, loops, conditionals, and block to text logic.',
+    seniorBand: 'Python variables, functions, libraries, and hardware automation scripts.',
     studentBuild: 'Interactive software applications, logic games, and sensor control programs.',
     alignment: 'NEP 2020 §4.25 computational thinking by breaking problems into clear steps.',
     icon: Code2,
@@ -51,8 +51,8 @@ const TRACKS: TrackSpec[] = [
     key: 'ai',
     label: 'Artificial intelligence',
     tagline: 'Patterns, datasets and trained models connected to real inputs.',
-    juniorBand: 'Classes 1 to 5: Pattern recognition games, decision trees, and logic classification.',
-    seniorBand: 'Classes 6 to 9: Curated datasets, computer vision models, and ethical AI reflection.',
+    juniorBand: 'Pattern recognition games, decision trees, and logic classification.',
+    seniorBand: 'Curated datasets, computer vision models, and ethical AI reflection.',
     studentBuild: 'Trained image and pattern recognition models paired with microcontroller outputs.',
     alignment: 'NEP 2020 experiential understanding paired with responsible design questioning.',
     icon: BrainCircuit,
@@ -67,8 +67,8 @@ const TRACKS: TrackSpec[] = [
     key: 'electronics',
     label: 'Electronics',
     tagline: 'Circuits, switches and sensors wired and tested by hand.',
-    juniorBand: 'Classes 1 to 5: LED circuits, physical switches, buzzers, and early microcontroller I/O.',
-    seniorBand: 'Classes 6 to 9: Temperature, IR, and ultrasonic sensors with motor control boards.',
+    juniorBand: 'LED circuits, physical switches, buzzers, and early microcontroller I/O.',
+    seniorBand: 'Temperature, IR, and ultrasonic sensors with motor control boards.',
     studentBuild: 'Calibrated sensor circuits and automated hardware assemblies.',
     alignment: 'CBSE Kaushal Bodh practical work with machines and materials in Classes 6 to 8.',
     icon: Cpu,
@@ -83,8 +83,8 @@ const TRACKS: TrackSpec[] = [
     key: 'design3d',
     label: '3D design',
     tagline: 'Sketches, CAD assemblies and physical prototypes built for real use.',
-    juniorBand: 'Classes 1 to 5: Spatial geometry, isometric sketching, and structural enclosure design.',
-    seniorBand: 'Classes 6 to 9: Parametric CAD assemblies, mechanical brackets, and 3D printed parts.',
+    juniorBand: 'Spatial geometry, isometric sketching, and structural enclosure design.',
+    seniorBand: 'Parametric CAD assemblies, mechanical brackets, and 3D printed parts.',
     studentBuild: 'Functional 3D printed rover mounts, gears, and sensor housings.',
     alignment: 'NEP 2020 §4.6 model building plus Year 02 robotics and 3D printing progression.',
     icon: Box,
@@ -570,10 +570,33 @@ export default function Lab3DShowcase() {
         const sx = (projVec.x * 0.5 + 0.5) * width;
         const sy = (-projVec.y * 0.5 + 0.5) * height;
 
-        // Keep label endpoint smartly separated toward outer stage corners
-        const ex = Math.max(82, Math.min(width - 150, sx + c.offsetX));
-        const ey = Math.max(26, Math.min(height - 34, sy + c.offsetY));
-        const elbowX = sx + c.offsetX * 0.58;
+        const isCompact = width < 480;
+        const tagW = isCompact ? 114 : 138;
+        const padX = isCompact ? 8 : 10;
+
+        let ex: number;
+        let ey: number;
+        let tx: number;
+
+        if (isCompact) {
+          // On mobile screens pin labels cleanly to outer corners so zero labels overlap center horse
+          const isTop = c.id === 'head' || c.id === 'spine';
+          ey = isTop ? Math.max(24, Math.min(76, sy - 26)) : Math.max(height - 96, Math.min(height - 46, sy + 24));
+          if (c.align === 'left') {
+            tx = padX;
+            ex = padX + tagW;
+          } else {
+            tx = width - tagW - padX;
+            ex = tx;
+          }
+        } else {
+          ex = Math.max(tagW + padX + 8, Math.min(width - tagW - padX - 8, sx + c.offsetX));
+          ey = Math.max(26, Math.min(height - 44, sy + c.offsetY));
+          const rawTx = c.align === 'left' ? ex - tagW - 6 : ex + 6;
+          tx = Math.max(padX, Math.min(width - tagW - padX, rawTx));
+        }
+
+        const elbowX = isCompact ? sx + (ex - sx) * 0.45 : sx + c.offsetX * 0.58;
 
         const poly = lineRefs.current[c.id];
         if (poly) {
@@ -588,9 +611,7 @@ export default function Lab3DShowcase() {
 
         const lbl = labelRefs.current[c.id];
         if (lbl) {
-          const tx = c.align === 'left' ? ex - 134 : ex + 6;
-          const clampedTx = Math.max(10, Math.min(width - 148, tx));
-          lbl.style.transform = `translate3d(${clampedTx.toFixed(1)}px, ${(ey - 18).toFixed(1)}px, 0)`;
+          lbl.style.transform = `translate3d(${tx.toFixed(1)}px, ${(ey - 18).toFixed(1)}px, 0)`;
         }
 
         const rEl = readoutRefs.current[c.id];
@@ -638,9 +659,9 @@ export default function Lab3DShowcase() {
           </div>
         </AnimateOnScroll>
 
-        <div className="bg-surface border border-elevated rounded-2xl p-4 sm:p-8">
+        <div className="bg-surface border border-elevated rounded-2xl p-3 sm:p-8">
           {/* Discipline Selector */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-6 sm:mb-8">
             {TRACKS.map((track) => {
               const Icon = track.icon;
               const isSelected = track.key === activeKey;
@@ -649,30 +670,30 @@ export default function Lab3DShowcase() {
                   key={track.key}
                   type="button"
                   onClick={() => setActiveKey(track.key)}
-                  className={`flex items-center justify-center gap-2 px-4 py-3 rounded-xl button-sm border transition-colors duration-300 ease-base ${
+                  className={`flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold border transition-colors duration-300 ease-base ${
                     isSelected
                       ? 'bg-accent border-accent text-white shadow-sm'
                       : 'bg-white border-elevated text-navy hover:bg-white hover:border-control'
                   }`}
                   aria-pressed={isSelected}
                 >
-                  <Icon size={16} strokeWidth={1.85} aria-hidden="true" />
-                  <span>{track.label}</span>
+                  <Icon size={15} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
+                  <span className="truncate">{track.label}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* 3D WebGL Kinetic Horse Stage + Live Moving Telemetry Lines */}
             <div className="lg:col-span-6">
               <div
                 ref={containerRef}
                 className="relative bg-white border border-elevated rounded-xl overflow-hidden shadow-sm"
               >
-                <div className="flex items-center justify-between px-4 py-3 border-b border-elevated bg-surface">
-                  <span className="caption-3 text-navy">{activeTrack.label} kinetic model</span>
-                  <div className="flex items-center gap-2">
+                <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 border-b border-elevated bg-surface">
+                  <span className="caption-3 text-navy truncate">{activeTrack.label} model</span>
+                  <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => setIsRunning((v) => !v)}
@@ -689,12 +710,13 @@ export default function Lab3DShowcase() {
                       aria-label="Reset 3D camera angle"
                     >
                       <RotateCcw size={12} strokeWidth={2} />
-                      <span>Reset view</span>
+                      <span className="hidden sm:inline">Reset view</span>
+                      <span className="sm:hidden">Reset</span>
                     </button>
                   </div>
                 </div>
 
-                <div className="relative w-full h-[360px] sm:h-[400px] bg-gradient-to-b from-[#F4F8FD] to-[#E9F0F8]">
+                <div className="relative w-full h-[320px] sm:h-[400px] bg-gradient-to-b from-[#F4F8FD] to-[#E9F0F8]">
                   <div
                     ref={canvasHostRef}
                     className="w-full h-full"
@@ -743,25 +765,25 @@ export default function Lab3DShowcase() {
                           ref={(el) => {
                             labelRefs.current[c.id] = el;
                           }}
-                          className="absolute top-0 left-0 w-[138px] px-2 py-1 rounded-md bg-white/90 backdrop-blur-sm border border-elevated shadow-sm"
+                          className="absolute top-0 left-0 w-[114px] sm:w-[138px] px-2 py-1 rounded-md bg-white/92 backdrop-blur-sm border border-elevated shadow-sm"
                           style={{ willChange: 'transform' }}
                         >
-                          <p className="text-[11px] font-semibold leading-tight text-navy truncate">
+                          <p className="text-[10px] sm:text-[11px] font-semibold leading-tight text-navy truncate">
                             {c.title}
                           </p>
                           <span
                             ref={(el) => {
                               readoutRefs.current[c.id] = el;
                             }}
-                            className="text-[10px] font-mono text-accent tracking-tight block mt-0.5 tabular-nums"
+                            className="text-[9px] sm:text-[10px] font-mono text-accent tracking-tight block mt-0.5 tabular-nums truncate"
                           >
                             {c.baseMetric}
                           </span>
                         </div>
                       ))}
 
-                      <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-white/80 backdrop-blur-sm border border-elevated text-[11px] text-muted">
-                        Drag anywhere on stage to rotate 360°
+                      <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-white/85 backdrop-blur-sm border border-elevated text-[11px] text-muted whitespace-nowrap">
+                        Drag anywhere to rotate 360°
                       </div>
                     </div>
                   )}
@@ -769,45 +791,37 @@ export default function Lab3DShowcase() {
               </div>
             </div>
 
-            {/* Rich Curriculum Details Panel */}
-            <div className="lg:col-span-6 space-y-4">
+            {/* Clean Unified Curriculum Specification Panel */}
+            <div className="lg:col-span-6 space-y-5">
               <div>
-                <p className="caption-3 text-accent uppercase tracking-wider mb-1">
-                  Track details
-                </p>
                 <h3 className="heading-4 text-navy mb-2">{activeTrack.label}</h3>
                 <p className="body-3 text-muted">{activeTrack.tagline}</p>
               </div>
 
-              <div className="space-y-3">
-                <div className="bg-white border border-elevated rounded-xl p-4">
-                  <p className="caption-3 text-accent uppercase tracking-wider mb-1">
-                    Junior band progression
-                  </p>
-                  <p className="body-6 text-ink">{activeTrack.juniorBand}</p>
+              <dl className="bg-white border border-elevated rounded-xl divide-y divide-elevated overflow-hidden shadow-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4 px-5 py-4 items-baseline">
+                  <dt className="caption-3 text-accent uppercase tracking-wider">Classes 1 to 5</dt>
+                  <dd className="body-6 text-ink">{activeTrack.juniorBand}</dd>
                 </div>
 
-                <div className="bg-white border border-elevated rounded-xl p-4">
-                  <p className="caption-3 text-amber uppercase tracking-wider mb-1">
-                    Senior band progression
-                  </p>
-                  <p className="body-6 text-ink">{activeTrack.seniorBand}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4 px-5 py-4 items-baseline">
+                  <dt className="caption-3 text-navy uppercase tracking-wider">Classes 6 to 9</dt>
+                  <dd className="body-6 text-ink">{activeTrack.seniorBand}</dd>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="bg-white border border-elevated rounded-xl p-4">
-                    <p className="caption-3 text-navy mb-1">What students build</p>
-                    <p className="caption-2 text-muted">{activeTrack.studentBuild}</p>
-                  </div>
-                  <div className="bg-warm border border-amber/30 rounded-xl p-4">
-                    <p className="caption-3 text-amber mb-1">Board alignment</p>
-                    <p className="caption-2 text-ink">{activeTrack.alignment}</p>
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4 px-5 py-4 items-baseline">
+                  <dt className="caption-3 text-navy uppercase tracking-wider">Student build</dt>
+                  <dd className="body-6 text-muted">{activeTrack.studentBuild}</dd>
                 </div>
-              </div>
 
-              <div className="pt-2">
-                <Link href="/program" className="btn-secondary">
+                <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-4 px-5 py-4 items-baseline bg-surface/60">
+                  <dt className="caption-3 text-muted uppercase tracking-wider">Alignment</dt>
+                  <dd className="caption-2 text-ink">{activeTrack.alignment}</dd>
+                </div>
+              </dl>
+
+              <div>
+                <Link href="/program" className="btn-secondary w-full sm:w-auto justify-center">
                   <span>View full Classes 1 to 9 sequence</span>
                   <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
                 </Link>

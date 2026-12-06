@@ -17,46 +17,42 @@ export default function Hero() {
 
   return (
     <section
-      className="relative overflow-hidden bg-base pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24 border-b border-elevated"
+      className="relative overflow-hidden bg-base pt-24 pb-14 sm:pt-32 lg:pt-36 lg:pb-24 border-b border-elevated"
       aria-label="Hero"
     >
       <HeroWebGLBackground />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-stretch">
           {/* Left Copy Column — aligned top and bottom with visual showcase */}
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div className="pt-1">
-              <p className="caption-3 text-accent uppercase tracking-widest mb-4">
-                {hero.eyebrow}
-              </p>
-
-              <h1 className="text-[36px] sm:text-[44px] xl:text-[50px] leading-[1.08] font-semibold tracking-tight hero-heading-gradient mb-5">
+              <h1 className="text-[32px] sm:text-[44px] xl:text-[50px] leading-[1.1] sm:leading-[1.08] font-semibold tracking-tight hero-heading-gradient mb-4 sm:mb-5">
                 {hero.headlineLine1}
                 <br />
                 {hero.headlineLine2}
               </h1>
 
-              <p className="body-3 text-slate-600 max-w-[540px] mb-7">
+              <p className="body-3 text-slate-600 max-w-[540px] mb-6 sm:mb-7">
                 {hero.subheading}
               </p>
 
               <div>
-                <Link href={hero.primaryCta.href} className="btn-primary">
+                <Link href={hero.primaryCta.href} className="btn-primary w-full sm:w-auto justify-center">
                   <span>{hero.primaryCta.label}</span>
                   <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 pt-8 mt-8 border-t border-slate-200/80">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-slate-200/80">
               {quickFacts.map((fact) => (
                 <div
                   key={fact.value}
-                  className="bg-white/90 backdrop-blur-sm border border-elevated rounded-xl p-3.5 shadow-sm"
+                  className="bg-white/90 backdrop-blur-sm border border-elevated rounded-xl px-4 py-3 sm:p-3.5 shadow-sm flex items-baseline justify-between gap-3 sm:block"
                 >
-                  <p className="title-4 text-navy font-semibold">{fact.value}</p>
-                  <p className="caption-5 text-muted mt-1">{fact.label}</p>
+                  <p className="title-4 text-navy font-semibold whitespace-nowrap">{fact.value}</p>
+                  <p className="caption-5 text-muted sm:mt-1 text-right sm:text-left">{fact.label}</p>
                 </div>
               ))}
             </div>

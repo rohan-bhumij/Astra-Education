@@ -15,26 +15,25 @@ export const metadata: Metadata = {
 const contactDetails = [
   {
     label: 'Email',
-    value: site.contact.email,
-    href: `mailto:${site.contact.email}`,
+    values: [{ text: site.contact.email, href: `mailto:${site.contact.email}` }],
     icon: Mail,
   },
   {
     label: 'Phone',
-    value: site.contact.phone,
-    href: `tel:${site.contact.phone.replace(/\s/g, '')}`,
+    values: site.contact.phones.map((num) => ({
+      text: num,
+      href: `tel:${num.replace(/\s/g, '')}`,
+    })),
     icon: Phone,
   },
   {
     label: 'Location',
-    value: site.contact.address,
-    href: null,
+    values: [{ text: site.contact.address, href: null }],
     icon: MapPin,
   },
   {
     label: 'Website',
-    value: site.contact.website,
-    href: `https://${site.contact.website}`,
+    values: [{ text: site.contact.website, href: `https://${site.contact.website}` }],
     icon: Globe,
   },
 ];
@@ -81,16 +80,21 @@ export default function ContactPage() {
                           <p className="caption-3 text-muted uppercase tracking-wider mb-1">
                             {item.label}
                           </p>
-                          {item.href ? (
-                            <a
-                              href={item.href}
-                              className="body-5 text-navy hover:text-accent transition-colors duration-300 ease-base"
-                            >
-                              {item.value}
-                            </a>
-                          ) : (
-                            <p className="body-5 text-navy">{item.value}</p>
-                          )}
+                          <div className="flex flex-col gap-1">
+                            {item.values.map((entry) =>
+                              entry.href ? (
+                                <a
+                                  key={entry.text}
+                                  href={entry.href}
+                                  className="body-5 text-navy hover:text-accent transition-colors duration-300 ease-base"
+                                >
+                                  {entry.text}
+                                </a>
+                              ) : (
+                                <p key={entry.text} className="body-5 text-navy">{entry.text}</p>
+                              )
+                            )}
+                          </div>
                         </div>
                       </div>
                     );
@@ -99,7 +103,7 @@ export default function ContactPage() {
 
                 <div className="mt-10 p-6 bg-white border border-elevated rounded-2xl shadow-sm">
                   <p className="body-6 text-muted">
-                    <strong className="body-4 text-navy">Prefer a direct call?</strong> Reach us on the phone number above on weekdays between 9 AM and 6 PM IST.
+                    <strong className="body-4 text-navy">Prefer a direct call?</strong> Reach us on either phone number above on weekdays between 9 AM and 6 PM IST.
                   </p>
                 </div>
               </div>

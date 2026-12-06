@@ -142,7 +142,7 @@ export default function ProgramPage() {
               <AnimateOnScroll key={band.label} delay={i * 120}>
                 <TiltCard className="h-full">
                   <article className="bg-white border border-elevated rounded-2xl overflow-hidden h-full flex flex-col shadow-sm">
-                    <div className="bg-navy px-8 py-6 flex items-center justify-between gap-4">
+                    <div className="bg-navy px-5 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
                       <div>
                         <span
                           className={`caption-3 uppercase tracking-widest ${
@@ -153,15 +153,15 @@ export default function ProgramPage() {
                         </span>
                         <h3 className="heading-5 text-white mt-1">{band.classes}</h3>
                       </div>
-                      <span className="caption-4 text-slate-300 border-l border-white/20 pl-3 whitespace-nowrap">
+                      <span className="caption-4 text-slate-300 sm:border-l border-white/20 sm:pl-3 whitespace-nowrap">
                         {band.tagline}
                       </span>
                     </div>
 
-                    <div className="p-8 flex-1 flex flex-col justify-between">
+                    <div className="p-5 sm:p-8 flex-1 flex flex-col justify-between">
                       <div>
                         <p className="body-6 text-muted mb-6">{band.description}</p>
-                        <ul className="grid grid-cols-2 gap-2.5" role="list">
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="list">
                           {band.skills.map((skill) => (
                             <li
                               key={skill}
@@ -173,7 +173,7 @@ export default function ProgramPage() {
                         </ul>
                       </div>
 
-                      <div className="mt-8 pt-6 border-t border-elevated flex items-center justify-between gap-4">
+                      <div className="mt-8 pt-6 border-t border-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                         <p className="caption-5 text-muted">
                           Class wise sequence shared during your briefing.
                         </p>

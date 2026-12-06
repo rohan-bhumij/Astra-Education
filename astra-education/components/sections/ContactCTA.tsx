@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Mail, Phone } from 'lucide-react';
 import SectionLabel from '@/components/ui/SectionLabel';
 import { home } from '@/content/home';
 import { site } from '@/content/site';
@@ -16,11 +16,11 @@ export default function ContactCTA({ surface = 'surface' }: ContactCTAProps) {
 
   return (
     <section
-      className={`${sectionBg} py-20 lg:py-24`}
+      className={`${sectionBg} py-16 sm:py-20 lg:py-24`}
       aria-labelledby="cta-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white border border-elevated rounded-2xl p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-sm">
+        <div className="bg-white border border-elevated rounded-2xl p-6 sm:p-12 text-center max-w-4xl mx-auto shadow-sm">
           <SectionLabel text={contactCta.sectionLabel} />
           <h2 id="cta-heading" className="heading-2 text-navy mb-4 max-w-[680px] mx-auto">
             {contactCta.heading}
@@ -29,7 +29,7 @@ export default function ContactCTA({ surface = 'surface' }: ContactCTAProps) {
             {contactCta.subtext}
           </p>
 
-          <div className="flex flex-wrap justify-center gap-6 mb-8">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 mb-8">
             <a
               href={`mailto:${site.contact.email}`}
               className="flex items-center gap-2 body-5 text-navy hover:text-accent transition-colors duration-300 ease-base"
@@ -37,26 +37,24 @@ export default function ContactCTA({ surface = 'surface' }: ContactCTAProps) {
               <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
               <span>{site.contact.email}</span>
             </a>
-            <a
-              href={`tel:${site.contact.phone.replace(/\s/g, '')}`}
-              className="flex items-center gap-2 body-5 text-navy hover:text-accent transition-colors duration-300 ease-base"
-            >
-              <Phone size={16} strokeWidth={1.75} aria-hidden="true" />
-              <span>{site.contact.phone}</span>
-            </a>
+            {site.contact.phones.map((num) => (
+              <a
+                key={num}
+                href={`tel:${num.replace(/\s/g, '')}`}
+                className="flex items-center gap-2 body-5 text-navy hover:text-accent transition-colors duration-300 ease-base"
+              >
+                <Phone size={16} strokeWidth={1.75} aria-hidden="true" />
+                <span>{num}</span>
+              </a>
+            ))}
           </div>
 
-          <div className="mb-6">
-            <Link href={contactCta.button.href} className="btn-primary">
+          <div>
+            <Link href={contactCta.button.href} className="btn-primary w-full sm:w-auto justify-center">
               <span>{contactCta.button.label}</span>
               <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
-
-          <p className="caption-4 text-muted inline-flex items-center justify-center gap-2">
-            <ShieldCheck size={16} strokeWidth={1.75} className="text-accent shrink-0" aria-hidden="true" />
-            <span>{contactCta.guarantee}</span>
-          </p>
         </div>
       </div>
     </section>

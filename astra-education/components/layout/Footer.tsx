@@ -75,13 +75,16 @@ export default function Footer() {
                 <Mail size={16} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
                 <span>{site.contact.email}</span>
               </a>
-              <a
-                href={`tel:${site.contact.phone.replace(/\s/g, '')}`}
-                className="flex items-center gap-3 body-6 text-slate-300 hover:text-white transition-colors duration-300 ease-base"
-              >
-                <Phone size={16} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
-                <span>{site.contact.phone}</span>
-              </a>
+              {site.contact.phones.map((num) => (
+                <a
+                  key={num}
+                  href={`tel:${num.replace(/\s/g, '')}`}
+                  className="flex items-center gap-3 body-6 text-slate-300 hover:text-white transition-colors duration-300 ease-base"
+                >
+                  <Phone size={16} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
+                  <span>{num}</span>
+                </a>
+              ))}
               <p className="flex items-center gap-3 body-6 text-slate-300">
                 <MapPin size={16} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
                 <span>{site.contact.address}</span>
