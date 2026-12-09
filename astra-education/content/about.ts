@@ -17,14 +17,14 @@ export const about = {
   founders: [
     {
       name: 'Rohan Bhumij',
-      role: 'Cofounder and CEO',
+      role: 'Founder',
       credential: 'MCA, Assam Engineering College',
       bio: 'Brings direct experience delivering technical programs inside schools and leads school partnerships and operations across Assam.',
       image: '/images/rohan-bhumij.jpg',
     },
     {
       name: 'Buddha Raj Rai',
-      role: 'Cofounder and CTO',
+      role: 'Founder',
       credential: 'MCA, Assam Engineering College',
       bio: 'Leads curriculum architecture and hardware lab systems at Astra, grounding every student build in sound engineering fundamentals.',
       image: '/images/buddha-raj-rai.jpg',

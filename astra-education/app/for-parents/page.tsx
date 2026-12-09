@@ -88,7 +88,7 @@ const faqItems = [
   {
     question: 'How does the program grow across grades?',
     answer:
-      'Students progress from Technology foundations in Year 01 into Robotics and 3D printing, Connected devices, Immersive technology and flight, and Space and astronomy.',
+      'Students progress from Technology foundations in Year 01 into Robotics and 3D printing, Connected devices, Immersive technology and flight, and Applied innovation across every career field.',
   },
 ];
 

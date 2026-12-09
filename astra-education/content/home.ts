@@ -161,8 +161,8 @@ export const home = {
       {
         year: 'Year 05',
         icon: 'space' as const,
-        title: 'Space and astronomy',
-        description: 'Observation, investigation and independent projects.',
+        title: 'Applied innovation',
+        description: 'Independent builds preparing students for any career field.',
       },
     ],
     alignments: [
@@ -205,7 +205,7 @@ export const home = {
       {
         question: 'What happens in Year 01 compared to later years?',
         answer:
-          'Year 01 establishes Technology foundations across Coding, AI, basic electronics, and 3D design. Subsequent years expand into Robotics and 3D printing, Connected devices, Immersive technology and flight, and Space and astronomy as readiness grows.',
+          'Year 01 establishes Technology foundations across Coding, AI, basic electronics, and 3D design. Subsequent years expand into Robotics and 3D printing, Connected devices, Immersive technology and flight, and Applied innovation so students build practical technology readiness for any field they pursue.',
       },
       {
         question: 'How are lab upkeep and replacements handled?',

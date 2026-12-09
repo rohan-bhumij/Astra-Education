@@ -9,7 +9,7 @@ import { home } from '@/content/home';
 const quickFacts = [
   { value: 'Classes 1 to 9', label: 'Structured weekly sequence' },
   { value: '4 Core tracks', label: 'Coding, AI, Electronics, 3D' },
-  { value: '5 Year roadmap', label: 'Foundations to astronomy' },
+  { value: 'Future ready', label: 'Tech foundation for every field' },
 ];
 
 export default function Hero() {
